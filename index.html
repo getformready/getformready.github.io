@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FormReady: JEE Main photo, signature and PDF resizer</title>
+<meta name="description" content="Free tool to get your JEE Main 2027 photo, signature and certificates to the right format and KB size. Your files stay on your device.">
+<meta property="og:title" content="FormReady: JEE Main photo, signature and PDF resizer">
+<meta property="og:description" content="Free tool to get your JEE Main 2027 photo, signature and certificates to the right format and KB size. Your files stay on your device.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#cfdcc8" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#35443a" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M5 2h14l6 6v20H5z' fill='%233f5946'/%3E%3Cpath d='M19 2v6h6z' fill='%238fa587'/%3E%3Cpath d='M10 17l4 4 7-8' fill='none' stroke='%23fffdf9' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A free exam form file kit. Crop and resize a photo and signature, turn certificates into a PDF, and get each one inside the JEE Main 2027 upload limits or your own custom limits. Files are processed on the device. Warm white, charcoal and sage green application-form look with a live form sheet at the top. Also known as a photo and signature resizer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#1a1c1a);--ink:light-dark(#2b2d2b,#f3efe6);--soft:light-dark(#5a6058,#b9bfb3);--sage:light-dark(#cfdcc8,#35443a);--paper:light-dark(#fffdf9,#242825);--line:light-dark(#8fa587,#6f8570);--wash:light-dark(#f0f3ea,#212622);--accent:light-dark(#3f5946,#b5cdb0);--on:light-dark(#fffdf9,#18211a);--ok:light-dark(#1d6038,#8fdcab);--bad:light-dark(#a8161f,#ff9d9d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(16px,calc(50vw - 560px))}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}h2{font-size:27px;line-height:1.15;font-weight:800}
+a{color:var(--accent)}
+button,.pick{font:600 16px/1.2 Mukta,system-ui,sans-serif;min-height:48px;padding:10px 20px;border-radius:10px;border:2px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.main{background:var(--accent);color:var(--on)}button:disabled{opacity:.45;cursor:default}
+@media(hover:hover){button:not(:disabled):hover,.pick:hover{box-shadow:0 0 0 3px color-mix(in srgb,currentColor 25%,transparent)}}
+.art{display:block;width:100%;height:100%}
+:focus-visible,.pick:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.hid{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+[hidden]{display:none!important}
+button,.pick,.blank{position:relative;overflow:hidden;transition:transform .15s,box-shadow .2s}
+button:not(:disabled):active,.pick:active,.blank:active{transform:scale(.96)}
+button::after,.pick::after,.blank::after{content:"";position:absolute;left:var(--x,50%);top:var(--y,50%);width:40px;height:40px;margin:-20px;border-radius:50%;background:currentColor;opacity:0;pointer-events:none}
+.tick input:checked{animation:pop .3s}dialog[open]{animation:rise .25s ease-out}details[open]>div{animation:rise .3s ease-out}
+@keyframes pop{40%{transform:scale(1.3)}}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--sage);display:grid;gap:28px 48px;align-items:center;padding-top:20px}
+.brand{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800}
+.brand svg{width:30px;height:30px;flex:none}
+.hero p{margin-top:14px;max-width:32em;font-size:18px}.hero #dates{font-size:16px;font-weight:600}
+.exams{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.exams button{border-color:var(--ink);color:var(--ink)}.exams [aria-pressed=true]{background:var(--ink);color:var(--sage)}
+.sheet{background:var(--paper);border:2px solid var(--line);border-radius:6px;padding:clamp(16px,2.4vw,26px);display:grid;grid-template-columns:1fr clamp(116px,34%,164px);grid-template-rows:auto 1fr auto;gap:14px;box-shadow:7px 7px 0 var(--paper),7px 7px 0 2px var(--line),14px 14px 0 var(--line);margin:0 14px 14px 0}
+.sheet strong{display:block;font-size:22px;line-height:1.2;font-weight:800}.sheet small{display:block;font-size:15px;color:var(--soft)}
+.bar{height:8px;border-radius:4px;background:var(--sage);margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.slot{position:relative;border:2px dashed var(--line);background:var(--wash);color:var(--ink);border-radius:4px;padding:6px;font-size:15px;overflow:hidden;width:100%;flex-direction:column;gap:2px}
+.slot .art{flex:1;min-height:0}.slot span{flex:none}
+.slot img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.slot.done{border:2px solid var(--ok);color:var(--ok);padding:0}
+#s-photo{grid-row:1/3;grid-column:2;aspect-ratio:35/45}#s-photo.done{align-self:start}#s-sign{min-height:84px;height:100%}#s-sign img{position:absolute;inset:0}
+#s-doc{grid-column:1/-1;height:64px;flex-direction:row;gap:10px}#s-doc .art{flex:none;width:44px;height:44px}
+@media(min-width:760px){.hero{grid-template-columns:1.05fr 1fr;padding-bottom:64px}}
+</style>
+<header class="band hero">
+  <div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 2h14l6 6v20H5z" fill="var(--accent)"/><path d="M19 2v6h6z" fill="var(--line)"/><path d="M10 17l4 4 7-8" fill="none" stroke="var(--on)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>FormReady</div>
+  <div>
+    <h1>Get your exam form files ready to upload</h1>
+    <p>Photo, signature and certificates, each in the right format and size. It's free, and your files stay on your device.</p>
+    <div class="exams" id="exams" role="group" aria-label="Choose limits"></div>
+    <p id="dates"></p>
+  </div>
+  <div class="sheet" aria-label="Your form files">
+    <div><strong id="sheetname"></strong><small id="count"></small><div class="bar" aria-hidden="true"><i id="bar"></i></div></div>
+    <button class="slot" id="s-photo"></button>
+    <button class="slot" id="s-sign"></button>
+    <button class="slot" id="s-doc"></button>
+  </div>
+</header>
+
+<style>
+.custom{background:var(--wash)}.custom #fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 32px}.custom fieldset{border:0;padding:0;margin:18px 0 0;align-content:start;display:flex;flex-wrap:wrap;gap:12px}
+.custom legend{font-weight:800;font-size:19px;padding:0 0 6px}
+.custom label{font-size:15px;color:var(--soft);width:128px}
+.custom input{display:block;width:100%;font:16px Mukta,sans-serif;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+.err{color:var(--bad);font-weight:600}
+</style>
+<section class="band custom" id="custom" hidden>
+  <h2>Set your own limits</h2>
+  <p>Copy these from your exam's official notice. Leave width and height empty if it gives no pixel size.</p>
+  <div id="fields"></div>
+  <p class="err" id="customerr" role="alert"></p>
+</section>
+
+<style>
+.card{display:grid;gap:18px;padding-block:clamp(28px,4vw,48px);border-bottom:2px solid var(--sage)}
+.limit{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:6px;background:var(--sage);font-weight:800;font-size:18px}
+.card ul{margin:12px 0 0;padding-left:20px;color:var(--soft)}
+.card .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.has .pick{background:transparent;color:var(--accent)}
+.has .work{order:1}.has .out{order:2}.out:not(:has(.res:not(:empty))){display:none}
+.blank{color:var(--accent);height:clamp(170px,24vw,270px);padding:18px;border:2px dashed var(--line);border-radius:10px;background:var(--wash);cursor:pointer}
+.stage{position:relative;touch-action:none;cursor:grab;border:2px solid var(--line);border-radius:6px;background:#fff;overflow:hidden;margin-inline:auto;width:100%}
+.stage:active{cursor:grabbing}
+.stage canvas{display:block;width:100%;height:100%}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.has .work{padding:16px;border-radius:10px;background:var(--wash)}
+.work>p{color:var(--soft);margin-top:6px;text-align:center}
+.zoom{display:flex;align-items:center;gap:12px;margin-top:12px}.zoom input{flex:1;height:44px;accent-color:var(--accent)}
+.res{font-weight:600;transform-origin:left}.good{color:var(--ok)}.warn{margin-top:8px}.warn:empty{display:none}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.tick input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.pages figure{margin:0;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}.pages canvas{display:block;width:100%;height:190px;object-fit:contain}
+.pages div{display:flex;background:var(--paper)}.pages button{flex:1;border:0;border-radius:0;padding:6px;font-size:15px}
+summary{cursor:pointer;font-weight:600;padding-block:20px;min-height:44px}
+@media(min-width:760px){.card{grid-template-columns:1fr 1.15fr;grid-template-rows:auto 1fr;gap:20px 56px}.card .work{grid-column:2;grid-row:1/3}}
+</style>
+<main class="band" style="padding-block:0">
+  <div id="cards"></div>
+  <details id="extra"><summary>Other certificates, only if they apply to you</summary><div id="cards2"></div></details>
+</main>
+
+<style>
+.finish{background:var(--sage);display:grid;gap:24px 56px;align-items:end}.finish ul{list-style:none;margin:16px 0 0;padding:0}
+.finish button{width:100%;min-height:60px;font-size:19px}.finish #msg{min-height:1.5em;margin-top:12px}
+@media(min-width:760px){.finish{grid-template-columns:1.5fr 1fr}}
+.finish li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+footer{font-size:15px;color:var(--soft)}footer p{max-width:46em;margin-bottom:10px}
+dialog{border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);max-width:min(440px,92vw);padding:20px}dialog img{max-width:100%;display:block;margin:14px auto;background:#fff}
+</style>
+<section class="band finish">
+  <div><h2>Before you submit</h2><ul id="summary"></ul></div>
+  <div><button class="main" id="all" disabled>Download all as ZIP</button><p id="msg" role="status"></p></div>
+</section>
+<footer class="band">
+  <p id="source"></p>
+  <p>FormReady counts visits and actions such as downloads using <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, without cookies. Your files and their names are never sent.</p>
+  <p>FormReady is an independent student project. It isn't connected to NTA or any exam body. Limits can change, so check the message on the upload page before you submit.</p>
+</footer>
+<dialog id="dlg"><p id="dlgtext"></p><img id="dlgimg" alt="Your finished file"><p><a id="dlgopen" target="_blank" rel="noopener">Open the file</a></p><button id="dlgclose">Close</button></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+
+/* ---------- Anonymous usage counts. Only runs on the live site, and never sends files or file names. ---------- */
+const LIVE=location.hostname.endsWith('.github.io');
+function count(name,event=true){
+  if(!LIVE||navigator.webdriver)return;
+  const q=new URLSearchParams({p:name,t:event?name:document.title,rnd:Math.random().toString(36).slice(2)});
+  if(event)q.set('e','true');else{q.set('r',document.referrer);q.set('q',location.search)}
+  fetch('https://formready.goatcounter.com/count?'+q,{mode:'no-cors',credentials:'omit',keepalive:true}).catch(()=>{});
+}
+
+/* ---------- Click animations. Skipped if the phone is set to reduce motion. ---------- */
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const play=(e,frames,ms,more)=>{if(e&&!calm())e.animate(frames,{duration:ms,easing:'ease-out',...more})};
+const pop=e=>play(e,[{transform:'scale(.9)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],420);
+const rise=e=>play(e,[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],380);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,.pick,.blank');if(!b||e.target.matches('input'))return;
+  const r=b.getBoundingClientRect(),x=e.detail?e.clientX-r.left:r.width/2,y=e.detail?e.clientY-r.top:r.height/2;
+  b.style.setProperty('--x',x+'px');b.style.setProperty('--y',y+'px');
+  play(b,[{opacity:.35,transform:'scale(0)'},{opacity:0,transform:`scale(${Math.max(r.width,r.height)/16})`}],600,{pseudoElement:'::after'});
+  const pen=b.querySelector('.pen');
+  if(pen)play(pen,[{strokeDasharray:'1 1',strokeDashoffset:1},{strokeDasharray:'1 1',strokeDashoffset:0}],1100);else pop(b.querySelector('.art'));
+});
+
+/* ---------- Small drawings for the empty boxes ---------- */
+const svg=(box,inner)=>`<svg class="art" viewBox="${box}" aria-hidden="true">${inner}</svg>`;
+const ART={
+  photo:svg('0 0 70 84','<path d="M6 84c0-17 12-23 29-23s29 6 29 23z" fill="var(--accent)"/><path d="M28 48h14v14c-3 6-11 6-14 0z" fill="#b87650"/><ellipse cx="18.500" cy="35" rx="3.500" ry="5.500" fill="#b87650"/><ellipse cx="51.500" cy="35" rx="3.500" ry="5.500" fill="#b87650"/><ellipse cx="35" cy="34" rx="16" ry="21" fill="#d2946c"/><path d="M18 33C15 14 24 8 36 8s20 8 16 25c-2-7-5-11-9-13-7 4-16 4-21 3-2 3-3 6-4 10z" fill="#2b2d2b"/>'),
+  sign:svg('0 0 210 84','<path d="M14 66h182" stroke="var(--line)" stroke-width="2"/><path class="pen" pathLength="1" d="M28 56c10-14 25-44 17-44S30 62 42 58s15-26 21-26-7 24 1 24 12-22 18-22-5 22 2 22 10-14 16-14 0 14 7 13c12-2 24-45 16-45s-15 48-3 46 13-22 20-22-4 20 4 20 16-10 34-14" fill="none" stroke="var(--accent)" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>'),
+  doc:svg('0 0 84 84','<path d="M26 4h40v62H26z" fill="var(--line)"/><path d="M16 12h42v64H16z" fill="var(--paper)" stroke="var(--accent)" stroke-width="2.500"/><path d="M24 24h26M24 33h26M24 42h26M24 51h12" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/><path d="M46 62l-4 18 8-4 8 4-4-18z" fill="var(--line)"/><circle cx="50" cy="60" r="9" fill="var(--accent)"/>')
+};
+
+/* ---------- Exam rules. To add an exam, add an entry here. ---------- */
+const doc=(id,name,file,extra)=>({id,kind:'pdf',name,file,min:50,max:300,extra,rules:['PDF, 50 to 300 KB','Clearly legible'],checks:['Every word is readable']});
+const EXAMS={
+  jee:{name:'JEE Main 2027',
+    source:'https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf',checked:'30 December 2026',
+    items:[
+      {id:'photo',kind:'img',name:'Photograph',file:'Photograph.jpg',min:10,max:200,ratio:35/45,base:620,face:true,
+        rules:['JPG, 10 to 200 KB','Recent, in colour, on a white background','Face fills about 80%, with both ears showing','No mask'],
+        checks:['Face and both ears are clear','The background is white']},
+      {id:'sign',kind:'img',name:'Signature',file:'Signature.jpg',min:10,max:100,ratio:7/3,base:840,ink:true,
+        rules:['JPG, 10 to 100 KB','Your own signature, clearly legible'],checks:['It is my own signature and easy to read']},
+      doc('doc','Class 10 certificate or marksheet','Class10.pdf'),
+      doc('pwd','UDID or disability certificate','Disability.pdf',true),
+      doc('write','Writing limitation certificate (Annexure I or II)','WritingCertificate.pdf',true),
+      doc('pass','Passport (foreign and OCI candidates)','Passport.pdf',true)]},
+  custom:{name:'Custom limits',items:[]}
+};
+const FIELDS=[['photo','Photograph',{min:20,max:50,w:'',h:''}],['sign','Signature',{min:10,max:20,w:'',h:''}],['doc','Certificate PDF',{min:50,max:300}]];
+const LABEL={min:'Minimum KB',max:'Maximum KB',w:'Width in pixels',h:'Height in pixels'};
+
+let saved={};try{saved=JSON.parse(localStorage.getItem('formready')||'{}')}catch{}
+let exam=EXAMS[saved.exam]?saved.exam:'jee';
+const custom=saved.custom||{};
+for(const[id,,d]of FIELDS)custom[id]={...d,...custom[id]};
+const keep=()=>{try{localStorage.setItem('formready',JSON.stringify({exam,custom}))}catch{}};
+
+function buildCustom(){
+  const c=custom,px=o=>+o.w>0&&+o.h>0,size=o=>`${o.min} to ${o.max} KB`+(px(o)?`, ${o.w} × ${o.h} pixels`:'');
+  const img=(id,name,file,ratio,base,more)=>({id,kind:'img',name,file,min:+c[id].min,max:+c[id].max,ratio:px(c[id])?c[id].w/c[id].h:ratio,base:px(c[id])?+c[id].w:base,fixed:px(c[id])?[+c[id].w,+c[id].h]:null,...more});
+  EXAMS.custom.items=[
+    img('photo','Photograph','Photograph.jpg',35/45,420,{face:true,rules:['JPG, '+size(c.photo)],checks:['Photo follows the notice']}),
+    img('sign','Signature','Signature.jpg',7/3,560,{ink:true,rules:['JPG, '+size(c.sign)],checks:['It is my own signature and easy to read']}),
+    {id:'doc',kind:'pdf',name:'Certificate',file:'Certificate.pdf',min:+c.doc.min,max:+c.doc.max,rules:['PDF, '+size(c.doc)],checks:['Every word is readable']}];
+}
+function customError(){
+  for(const[id,n,d]of FIELDS){const o=custom[id];
+    if(!(+o.min>=1&&+o.max<=20000&&+o.max>=+o.min*1.2))return n+': the maximum KB must be at least 20% above the minimum.';
+    if('w'in d&&(!!o.w!==!!o.h||(o.w&&!(+o.w>=20&&+o.h>=20&&+o.w<=4000&&+o.h<=4000))))return n+': fill in both width and height, from 20 to 4000 pixels.'}
+  return'';
+}
+
+/* ---------- Image and file work ---------- */
+const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+const jpeg=(c,q)=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(Error('This device ran out of memory. Try a smaller file.')),'image/jpeg',q));
+async function loadImage(file){
+  const u=URL.createObjectURL(file);
+  try{const i=new Image();i.src=u;await i.decode();
+    const k=Math.min(1,2600/Math.max(i.naturalWidth,i.naturalHeight)),c=canvas(i.naturalWidth*k,i.naturalHeight*k),x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return c}
+  catch{throw Error("This file couldn't be opened. Use a JPG or PNG photo.")}
+  finally{URL.revokeObjectURL(u)}
+}
+const script=s=>new Promise((r,j)=>{const e=el('script',{src:s,onload:r,onerror:()=>j(Error("The PDF reader couldn't load. Check your internet, or add photos of the pages instead."))});document.head.append(e)});
+let reader;
+async function pdfPages(file){
+  const b='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  reader??=script(b+'pdf.min.js').then(()=>script(b+'pdf.worker.min.js'));
+  try{await reader}catch(e){reader=null;throw e}
+  let d;try{d=await window.pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise}
+  catch{throw Error("This PDF couldn't be opened. It may have a password.")}
+  if(d.numPages>10)throw Error('This PDF has more than 10 pages. Add only the pages you need.');
+  const out=[];
+  for(let n=1;n<=d.numPages;n++){const p=await d.getPage(n),v0=p.getViewport({scale:1}),v=p.getViewport({scale:2000/Math.max(v0.width,v0.height)}),c=canvas(v.width,v.height);
+    await p.render({canvasContext:c.getContext('2d'),viewport:v,background:'#fff'}).promise;out.push(c)}
+  return out;
+}
+function turn(c){const o=canvas(c.height,c.width),x=o.getContext('2d');x.translate(o.width,0);x.rotate(Math.PI/2);x.drawImage(c,0,0);return o}
+
+/* Even out shadows on the paper and lift it to white, keeping the ink. */
+function whiten(c){
+  const x=c.getContext('2d'),W=c.width,H=c.height,im=x.getImageData(0,0,W,H),d=im.data,gx=12,gy=Math.max(3,Math.round(12*H/W)),g=[];
+  for(let j=0;j<gy;j++)for(let i=0;i<gx;i++){
+    const x0=i*W/gx|0,x1=(i+1)*W/gx|0,y0=j*H/gy|0,y1=(j+1)*H/gy|0;let s=0,n=0,r=[0,0,0],m=0;
+    for(let y=y0;y<y1;y+=2)for(let X=x0;X<x1;X+=2){const p=(y*W+X)*4;s+=d[p]+d[p+1]+d[p+2];n++}
+    const a=s/Math.max(1,n);
+    for(let y=y0;y<y1;y+=2)for(let X=x0;X<x1;X+=2){const p=(y*W+X)*4;if(d[p]+d[p+1]+d[p+2]>=a-1){r[0]+=d[p];r[1]+=d[p+1];r[2]+=d[p+2];m++}}
+    g.push(r.map(v=>Math.max(30,v/Math.max(1,m))))}
+  for(let y=0;y<H;y++){const v=Math.min(gy-1,Math.max(0,y/H*gy-.5)),j=v|0,b=v-j,j2=Math.min(gy-1,j+1);
+    for(let X=0;X<W;X++){const u=Math.min(gx-1,Math.max(0,X/W*gx-.5)),i=u|0,a=u-i,i2=Math.min(gx-1,i+1),p=(y*W+X)*4;
+      for(let k=0;k<3;k++){const w=(g[j*gx+i][k]*(1-a)+g[j*gx+i2][k]*a)*(1-b)+(g[j2*gx+i][k]*(1-a)+g[j2*gx+i2][k]*a)*b;
+        d[p+k]=Math.max(0,Math.min(255,(d[p+k]/w-.2)/.66*255))}}}
+  x.putImageData(im,0,0);
+}
+function view(s,it,W,H){
+  const c=canvas(W,H),x=c.getContext('2d'),i=s.src;x.fillStyle='#fff';x.fillRect(0,0,W,H);x.imageSmoothingQuality='high';
+  const k=Math.max(W/i.width,H/i.height)*s.zoom,w=i.width*k,h=i.height*k,mx=Math.abs(w-W)/2/W,my=Math.abs(h-H)/2/H;
+  s.x=Math.max(-mx,Math.min(mx,s.x));s.y=Math.max(-my,Math.min(my,s.y));
+  x.drawImage(i,(W-w)/2+s.x*W,(H-h)/2+s.y*H,w,h);if(it.ink&&s.clean)whiten(c);return c;
+}
+/* KB is counted as 1000 bytes by some sites and 1024 by others, so stay inside both. */
+const range=it=>[Math.ceil(it.min*1024*1.02),Math.floor(it.max*1000*.97)];
+async function padJpeg(b,lo){
+  let a=new Uint8Array(await b.arrayBuffer()),need=lo-a.length;if(need<=0)return b;
+  const at=a[2]===255&&a[3]===224?4+(a[4]<<8|a[5]):2,parts=[a.slice(0,at)];
+  while(need>0){const n=Math.min(65000,Math.max(8,need)),s=new Uint8Array(n+4).fill(32);s[0]=255;s[1]=254;s[2]=n+2>>8;s[3]=n+2&255;parts.push(s);need-=n+4}
+  return new Blob([...parts,a.slice(at)],{type:'image/jpeg'});
+}
+async function fitImage(s,it){
+  const[lo,hi]=range(it);let W=it.fixed?it.fixed[0]:it.base,best=null,up=false;
+  for(let t=0;t<9;t++){
+    const H=it.fixed?it.fixed[1]:Math.round(W/it.ratio),c=view(s,it,W,H);let a=.3,z=1;
+    const top=await jpeg(c,.98);
+    if(top.size<=hi)best={b:top,c};
+    else{let f=null;for(let n=0;n<7;n++){const q=(a+z)/2,b=await jpeg(c,q);if(b.size<=hi){f=b;a=q}else z=q}
+      if(!f){if(it.fixed||up)break;W=Math.round(W*.75);continue}best={b:f,c}}
+    if(best.b.size>=lo||it.fixed||W>1500)break;
+    up=true;W=Math.round(W*1.35);
+  }
+  if(!best)throw Error('It cannot fit these limits at this size. Check the pixel size and maximum KB.');
+  return{blob:await padJpeg(best.b,lo),c:best.c};
+}
+function makePdf(pages,lo){
+  const enc=new TextEncoder(),parts=[],off=[];let len=0;
+  const put=p=>{const b=typeof p==='string'?enc.encode(p):p;parts.push(b);len+=b.length},obj=(n,s)=>{off[n]=len;put(n+' 0 obj\n'+s)};
+  put('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>\nendobj\n');
+  obj(2,`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>\nendobj\n`);
+  pages.forEach((p,i)=>{const n=3+i*3,w=p.w>p.h?842:595,h=(w*p.h/p.w).toFixed(2),s=`q ${w} 0 0 ${h} 0 0 cm /I Do Q`;
+    obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</I ${n+1} 0 R>>>>/Contents ${n+2} 0 R>>\nendobj\n`);
+    obj(n+1,`<</Type/XObject/Subtype/Image/Width ${p.w}/Height ${p.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.data.length}>>\nstream\n`);put(p.data);put('\nendstream\nendobj\n');
+    obj(n+2,`<</Length ${s.length}>>\nstream\n${s}\nendstream\nendobj\n`)});
+  if(len<lo)put(('%'+' '.repeat(98)+'\n').repeat(Math.ceil((lo-len)/100)));
+  const x=len,N=3+pages.length*3;
+  put(`xref\n0 ${N}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${N}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+async function fitPdf(s,it){
+  const[lo,hi]=range(it);
+  if(s.original&&s.original.size>=lo&&s.original.size<=hi)return{blob:s.original,note:'Your PDF already fits, so it is unchanged.'};
+  const room=hi-1500-s.pages.length*600;
+  for(const edge of[2000,1700,1400,1200,1000,800,650]){
+    const cs=s.pages.map(p=>{const k=Math.min(1,edge/Math.max(p.width,p.height)),c=canvas(p.width*k,p.height*k),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(p,0,0,c.width,c.height);return c});
+    const go=async q=>{const b=await Promise.all(cs.map(c=>jpeg(c,q)));return b.reduce((n,x)=>n+x.size,0)<=room?b:null};
+    let a=edge>650?.45:.2,z=.92,f=await go(z);
+    if(!f){f=await go(a);if(!f)continue;for(let n=0;n<5;n++){const q=(a+z)/2,b=await go(q);if(b){f=b;a=q}else z=q}}
+    const pages=await Promise.all(f.map(async(b,i)=>({w:cs[i].width,h:cs[i].height,data:new Uint8Array(await b.arrayBuffer())})));
+    return{blob:makePdf(pages,lo),note:edge<=1000&&Math.max(...s.pages.map(p=>Math.max(p.width,p.height)))>edge?'The pages were shrunk a lot to fit. Open the PDF and check the small text.':''};
+  }
+  throw Error(`${s.pages.length} pages won't fit in ${it.max} KB. Remove the pages you don't need.`);
+}
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n>>>0});
+async function zip(files){
+  const enc=new TextEncoder(),body=[],dir=[];let off=0,dl=0;
+  for(const f of files){const d=new Uint8Array(await f.blob.arrayBuffer()),n=enc.encode(f.name);let c=-1;for(const b of d)c=CRC[(c^b)&255]^c>>>8;c=(c^-1)>>>0;
+    const now=new Date(),tm=now.getHours()<<11|now.getMinutes()<<5,dt=now.getFullYear()-1980<<9|now.getMonth()+1<<5|now.getDate();
+    const h=(central)=>{const v=new DataView(new ArrayBuffer(central?46:30));let p=0;const w2=x=>{v.setUint16(p,x,true);p+=2},w4=x=>{v.setUint32(p,x,true);p+=4};
+      w4(central?0x02014b50:0x04034b50);if(central)w2(20);w2(20);w2(0);w2(0);w2(tm);w2(dt);w4(c);w4(d.length);w4(d.length);w2(n.length);w2(0);if(central){w2(0);w2(0);w2(0);w4(0);w4(off)}return new Uint8Array(v.buffer)};
+    dir.push(h(true),n);dl+=46+n.length;body.push(h(false),n,d);off+=30+n.length+d.length}
+  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,dl,true);e.setUint32(16,off,true);
+  return new Blob([...body,...dir,new Uint8Array(e.buffer)],{type:'application/zip'});
+}
+
+/* ---------- Saving ---------- */
+let host=null,hostKnown=!window.claude?.use;
+window.claude?.use?.('downloads').then(d=>{host=d;hostKnown=true},()=>{hostKnown=true});
+const say=t=>$('msg').textContent=t;
+async function save(name,blob){
+  if(host){try{await host.save({filename:name,data:blob});say(name+' is ready in your downloads.')}
+    catch(e){if(e?.code==='declined')say('Download cancelled.');else if(e?.code==='rate_limited')say('Wait a few seconds, then try again.');else fallback(name,blob)}return}
+  if(!window.claude?.use){started(name,blob);return}
+  if(!hostKnown){say('Still getting downloads ready. Try again in a few seconds.');return}
+  fallback(name,blob);
+}
+/* A website can't tell whether the browser really saved a file, so always offer a second way to get it. */
+let lastUrl;
+function started(name,blob){
+  if(lastUrl)URL.revokeObjectURL(lastUrl);
+  lastUrl=URL.createObjectURL(blob);
+  const a=el('a',{href:lastUrl,download:name}),img=blob.type==='image/jpeg',pdf=blob.type==='application/pdf';
+  document.body.append(a);a.click();a.remove();say('Download started: '+name);
+  $('dlgimg').hidden=!img;if(img)$('dlgimg').src=lastUrl;
+  $('dlgopen').hidden=!pdf;if(pdf)$('dlgopen').href=lastUrl;
+  $('dlgtext').textContent=`Download started: ${name}. Look in your phone's Files app or your browser's downloads. `+(img?'Not there? Press and hold the picture below to save it.':pdf?'Not there? Open the file below, then save or share it from there.':'Not there? Close this and use the Download button on each file instead.');
+  $('dlg').showModal();
+}
+function fallback(name,blob){
+  $('dlgopen').hidden=true;
+  const img=blob.type==='image/jpeg';$('dlgimg').hidden=!img;
+  if(img)$('dlgimg').src=URL.createObjectURL(blob);
+  $('dlgtext').textContent=img?'Downloads are blocked in this preview. Press and hold the picture, then choose Save image. Check the size afterwards.':'Downloads are blocked in this preview. This file can be saved from the full website.';
+  $('dlg').showModal();
+}
+$('dlgclose').onclick=()=>$('dlg').close();
+
+/* ---------- Cards ---------- */
+let S={};
+const kb=b=>Math.round(b.size/1024)+' KB';
+const items=()=>EXAMS[exam].items;
+
+function card(it){
+  const s=S[it.id]={ticks:it.checks.map(()=>false),pages:[],job:0},root=el('section',{className:'card',id:'card-'+it.id});
+  const input=el('input',{type:'file',className:'hid',id:'file-'+it.id,accept:it.kind==='pdf'?'image/*,application/pdf':'image/*',multiple:it.kind==='pdf'});
+  const word=el('span',{textContent:it.kind==='pdf'?'Add photos or a PDF':'Choose photo'}),pick=el('label',{className:'pick main'},word,input);
+  const dl=el('button',{className:'main',textContent:'Download',hidden:true}),clear=el('button',{textContent:'Remove',hidden:true});
+  const res=el('p',{className:'res'}),note=el('p',{className:'warn'}),ticks=el('div',{hidden:true}),work=el('div',{className:'work'});res.setAttribute('role','status');
+  const empty=()=>{const b=el('div',{className:'blank',innerHTML:ART[it.id]||ART.doc,onclick:()=>input.click()});b.setAttribute('aria-hidden','true');return b};
+  work.append(empty());
+  root.append(el('div',{},el('h2',{textContent:it.name}),el('p',{className:'limit',textContent:it.rules[0]}),el('ul',{hidden:it.rules.length<2},...it.rules.slice(1).map(r=>el('li',{textContent:r}))),el('div',{className:'acts'},pick)),
+    el('div',{className:'out'},res,note,ticks,el('div',{className:'acts'},dl,clear)),work);
+  it.checks.forEach((c,i)=>{const b=el('input',{type:'checkbox',id:`tick-${it.id}-${i}`});b.onchange=()=>{s.ticks[i]=b.checked;summary()};ticks.append(el('label',{className:'tick'},b,el('span',{textContent:c})))});
+  const show=(t,cls='')=>{res.textContent=t;res.className='res '+cls};
+  s.pick=()=>input.click();
+  dl.onclick=()=>{if(s.blob){count(it.id+'-download');save(it.file,s.blob)}};
+  const reset=()=>{s.job++;clearTimeout(s.timer);if(s.url)URL.revokeObjectURL(s.url);Object.assign(s,{seen:false,src:null,pages:[],original:null,blob:null,url:null});s.ticks.fill(false);ticks.querySelectorAll('input').forEach(b=>b.checked=false);
+    root.classList.remove('has');work.replaceChildren(empty());dl.hidden=clear.hidden=ticks.hidden=true;show('');note.textContent='';word.textContent=it.kind==='pdf'?'Add photos or a PDF':'Choose photo';summary()};
+  clear.onclick=reset;s.reset=reset;
+
+  const run=(wait=250,warning='')=>{clearTimeout(s.timer);const job=++s.job;s.blob=null;dl.disabled=true;show('Preparing…');summary();
+    s.timer=setTimeout(async()=>{try{
+      const r=it.kind==='img'?await fitImage(s,it):await fitPdf(s,it);if(job!==s.job)return;
+      const[lo,hi]=[it.min*1000,it.max*1024];if(r.blob.size<lo||r.blob.size>hi)throw Error('It cannot fit these limits. Try a clearer or smaller file.');
+      s.blob=r.blob;if(s.url)URL.revokeObjectURL(s.url);s.url=URL.createObjectURL(r.blob);
+      show(`✓ ${it.kind==='img'?`JPG, ${kb(r.blob)}, ${r.c.width} × ${r.c.height} pixels`:`PDF, ${kb(r.blob)}`}. Within the limit.`,'good');
+      note.textContent=warning||r.note||(it.kind==='img'?advice(r.c):'');dl.disabled=false;dl.hidden=false;ticks.hidden=false;summary();if(!s.seen){s.seen=true;count(it.id+'-ready');pop(res);pop($('s-'+it.id))}
+    }catch(e){if(job!==s.job)return;count(it.id+'-error');show(e.message,'err');summary()}},wait)};
+
+  function advice(c){
+    const k=Math.max(c.width/s.src.width,c.height/s.src.height)*s.zoom;
+    if(it.face){const x=c.getContext('2d'),w=Math.max(4,c.width*.1|0),h=Math.max(4,c.height*.07|0);
+      for(const X of[0,c.width-w]){const d=x.getImageData(X,0,w,h).data,m=[0,0,0];for(let i=0;i<d.length;i+=4)for(let j=0;j<3;j++)m[j]+=d[i+j]/(d.length/4);
+        if(Math.min(...m)<205)return'The background doesn’t look white. If the notice asks for white, retake it against a white wall in good light.'}}
+    return k>2?'This picture is small, so the result may look blurry. Use a clearer original if you can.':'';
+  }
+
+  function crop(){
+    const c=el('canvas'),stage=el('div',{className:'stage'},c),z=el('input',{type:'range',min:it.ink?.4:1,max:5,step:.01,value:s.zoom,id:'zoom-'+it.id}),rot=el('button',{textContent:'Rotate'});
+    stage.style.aspectRatio=it.ratio;stage.style.maxWidth=it.ratio<1?'280px':'520px';
+    if(it.face)stage.insertAdjacentHTML('beforeend','<svg viewBox="0 0 70 90" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="35" cy="42" rx="24" ry="33" fill="none" stroke="#3f5946" stroke-width=".7" stroke-dasharray="2 2"/></svg>');
+    let raf;const paint=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const W=Math.min(700,(stage.clientWidth||280)*2),H=Math.round(W/it.ratio),v=view(s,it,W,H);c.width=v.width;c.height=v.height;c.getContext('2d').drawImage(v,0,0)})};
+    const move=()=>{paint();run()};
+    z.setAttribute('aria-label','Zoom');z.oninput=()=>{s.zoom=+z.value;move()};
+    rot.onclick=()=>{s.src=turn(s.src);s.x=s.y=0;move()};
+    const pts=new Map();let gap=0;
+    stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);gap=0};
+    stage.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const r=stage.getBoundingClientRect();
+      s.x+=(e.clientX-o[0])/r.width/pts.size;s.y+=(e.clientY-o[1])/r.height/pts.size;pts.set(e.pointerId,[e.clientX,e.clientY]);
+      if(pts.size===2){const[a,b]=[...pts.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)s.zoom=Math.max(+z.min,Math.min(5,s.zoom*g/gap));gap=g;z.value=s.zoom}move()};
+    stage.onpointerup=stage.onpointercancel=e=>{pts.delete(e.pointerId);gap=0};
+    const row=el('div',{className:'zoom'},el('span',{textContent:'Zoom'}),z,rot);
+    work.replaceChildren(stage,row);
+    if(it.ink){const b=el('input',{type:'checkbox',checked:s.clean,id:'clean-'+it.id});b.onchange=()=>{s.clean=b.checked;move()};work.append(el('label',{className:'tick'},b,el('span',{textContent:'Make the paper white and remove shadows'})))}
+    work.append(el('p',{textContent:it.face?'Drag to fit your face inside the oval.':'Drag and zoom so only the signature shows.'}));
+    move();
+  }
+  function pages(){
+    if(!s.pages.length)return reset();
+    work.replaceChildren(el('div',{className:'pages'},...s.pages.map((p,i)=>{
+      const t=canvas(p.width*300/Math.max(p.width,p.height),p.height*300/Math.max(p.width,p.height));t.getContext('2d').drawImage(p,0,0,t.width,t.height);t.setAttribute('role','img');t.setAttribute('aria-label','Page '+(i+1));
+      const r=el('button',{textContent:'Rotate'}),d=el('button',{textContent:'Remove'});
+      r.onclick=()=>{s.pages[i]=turn(p);s.original=null;pages()};d.onclick=()=>{s.pages.splice(i,1);s.original=null;pages()};
+      return el('figure',{},t,el('div',{},r,d))})));run();
+  }
+  input.onchange=async()=>{const files=[...input.files];input.value='';if(!files.length)return;const job=++s.job;show('Opening…');note.textContent='';
+    try{
+      if(it.kind==='img'){const c=await loadImage(files[0]);if(job!==s.job)return;Object.assign(s,{src:c,zoom:1,x:0,y:0,clean:!!it.ink});word.textContent='Change photo';clear.hidden=false;root.classList.add('has');crop()}
+      else{const add=[],one=files.length===1&&!s.pages.length&&/pdf$/i.test(files[0].type||files[0].name)?files[0]:null;
+        for(const f of files)add.push(...(/pdf$/i.test(f.type||f.name)?await pdfPages(f):[await loadImage(f)]));if(job!==s.job)return;
+        if(s.pages.length+add.length>10)throw Error('Use up to 10 pages.');
+        s.pages.push(...add);s.original=one;word.textContent='Add another page';clear.hidden=false;root.classList.add('has');pages()}
+    }catch(e){if(job!==s.job)return;count(it.id+'-error');if(s.src||s.pages.length){const w=e.message+' Your earlier file is still here.';run(0,w);note.textContent=w}else show(e.message,'err')}};
+  return root;
+}
+
+function summary(){
+  const need=items().filter(i=>!i.extra),shown=items().filter(i=>!i.extra||S[i.id]?.blob),ready=need.filter(i=>S[i.id]?.blob).length;
+  $('sheetname').textContent=EXAMS[exam].name;$('count').textContent=`${ready} of ${need.length} files ready`;$('bar').style.width=100*ready/(need.length||1)+'%';
+  for(const id of['photo','sign','doc']){const s=S[id],b=$('s-'+id),it=items().find(i=>i.id===id);if(!it)continue;b.classList.toggle('done',!!s?.blob);
+    const label={photo:'Add photo',sign:'Add signature',doc:exam==='jee'?'Add Class 10 certificate':'Add certificate'}[id];
+    if(s?.blob&&it.kind==='img')b.replaceChildren(el('img',{src:s.url,alt:it.name+' ready'}));else if(s?.blob)b.textContent=`✓ ${it.file}, ${kb(s.blob)}`;else{b.innerHTML=ART[id];b.append(el('span',{textContent:label}))}
+    b.onclick=()=>s?.blob||s?.src||s?.pages.length?$('card-'+id).scrollIntoView({behavior:calm()?'auto':'smooth'}):s?.pick()}
+  $('summary').replaceChildren(...shown.map(i=>{const s=S[i.id],t=s?.ticks.every(Boolean);return el('li',{},el('strong',{textContent:i.name}),el('span',{className:s?.blob&&t?'good':'',textContent:s?.blob?(t?`✓ Ready, ${kb(s.blob)}`:`${kb(s.blob)}. Tick your checks above`):'Not added yet'}))}));
+  $('all').disabled=!items().some(i=>S[i.id]?.blob);
+}
+$('all').onclick=async()=>{say('Preparing the ZIP…');const done=items().filter(i=>S[i.id]?.blob),f=done.map(i=>({name:i.file,blob:S[i.id].blob}));count('zip-download');done.forEach(i=>count(i.id+'-download'));await save('FormReady.zip',await zip(f))};
+
+function build(){
+  Object.values(S).forEach(s=>{s.job++;clearTimeout(s.timer)});S={};
+  const bad=exam==='custom'?customError():'';$('customerr').textContent=bad;$('custom').hidden=exam!=='custom';
+  if(exam==='custom'&&!bad)buildCustom();
+  if(bad)EXAMS.custom.items=[];
+  $('cards').replaceChildren(...items().filter(i=>!i.extra).map(card));$('cards2').replaceChildren(...items().filter(i=>i.extra).map(card));
+  $('extra').hidden=!items().some(i=>i.extra);
+  $('exams').replaceChildren(...Object.entries(EXAMS).map(([k,e])=>{const b=el('button',{id:'exam-'+k,textContent:e.name});b.setAttribute('aria-pressed',k===exam);b.onclick=()=>{if(k!==exam){exam=k;keep();count('exam-'+k);build();rise($('cards'));rise(document.querySelector('.sheet'))}};return b}));
+  const t=Date.now(),D=x=>Date.parse(x+'+05:30');
+  $('dates').textContent=exam!=='jee'?'Your limits are remembered on this device.':t<D('2027-01-05T00:00')?'Session 2 applications open on 5 January and close on 3 February 2027, 11:50 PM.':t<D('2027-02-03T23:50')?'Session 2 applications close on 3 February 2027, 11:50 PM.':t<D('2027-02-07T23:50')?'You can still apply for Session 2 with a ₹500 late fee until 7 February 2027, 11:50 PM.':'Session 2 applications have closed. Check the NTA site for any new notice.';
+  const e=EXAMS[exam];$('source').replaceChildren(...(e.source?['Limits are from the ',el('a',{href:e.source,textContent:e.name+' information bulletin',target:'_blank',rel:'noopener'}),`, checked on ${e.checked}. The live photo is taken inside the official form, so it can't be prepared here.`]:['You entered these limits yourself. Check them against your official notice.']));
+  say('');summary();
+}
+let later;
+for(const[id,n,d]of FIELDS)$('fields').append(el('fieldset',{},el('legend',{textContent:n}),...Object.keys(d).map(k=>{const i=el('input',{type:'number',inputMode:'numeric',id:`c-${id}-${k}`,value:custom[id][k]});i.oninput=()=>{custom[id][k]=i.value;keep();clearTimeout(later);later=setTimeout(build,700)};return el('label',{},LABEL[k],i)})));
+build();
+count(location.pathname,false);
+}
+</script>
+</body>
+</html>

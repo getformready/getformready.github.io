@@ -1,0 +1,4 @@
+# Only the website and README are public
+backup/
+.claude/
+.DS_Store
