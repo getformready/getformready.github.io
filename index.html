@@ -140,11 +140,14 @@ const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.ap
 
 /* ---------- Anonymous usage counts. Only runs on the live site, and never sends files or file names. ---------- */
 const LIVE=location.hostname.endsWith('.github.io');
+let nextSend=0;
 function count(name,event=true){
   if(!LIVE||navigator.webdriver)return;
   const q=new URLSearchParams({p:name,t:event?name:document.title,rnd:Math.random().toString(36).slice(2)});
   if(event)q.set('e','true');else{q.set('r',document.referrer);q.set('q',location.search)}
-  fetch('https://formready.goatcounter.com/count?'+q,{mode:'no-cors',credentials:'omit',keepalive:true}).catch(()=>{});
+  /* GoatCounter accepts 4 messages a second, so send them at least 400 ms apart. */
+  const now=Date.now(),at=Math.max(now,nextSend);nextSend=at+400;
+  setTimeout(()=>fetch('https://formready.goatcounter.com/count?'+q,{mode:'no-cors',credentials:'omit',keepalive:true}).catch(()=>{}),at-now);
 }
 
 /* ---------- Click animations. Skipped if the phone is set to reduce motion. ---------- */
