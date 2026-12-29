@@ -121,7 +121,7 @@ summary{cursor:pointer;font-weight:600;padding-block:20px;min-height:44px}
 .finish li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
 footer{font-size:15px;color:var(--soft)}footer p{max-width:46em;margin-bottom:10px}
 dialog{border:2px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);max-width:min(440px,92vw);padding:20px}dialog img{max-width:100%;max-height:42vh;display:block;margin:14px auto;background:#fff}
-dialog .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}#sharetext{margin-top:16px;font-weight:600;overflow-wrap:anywhere}
+#savefile{width:100%;margin-top:12px}dialog .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}#sharetext{margin-top:16px;font-weight:600;overflow-wrap:anywhere}
 </style>
 <section class="band finish">
   <div><h2>Before you submit</h2><ul id="summary"></ul></div>
@@ -132,7 +132,7 @@ dialog .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}#sharetext{marg
   <p>FormReady counts visits and actions such as downloads using <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>, without cookies. Your files and their names are never sent.</p>
   <p>FormReady is an independent student project. It isn't connected to NTA or any exam body. Limits can change, so check the message on the upload page before you submit.</p>
 </footer>
-<dialog id="dlg"><p id="dlgtext"></p><img id="dlgimg" alt="Your finished file"><p><a id="dlgopen" target="_blank" rel="noopener">Open the file</a></p><p id="sharetext" role="status">Know someone filling in the same form?</p><div class="row"><button class="main" id="share">Share with a friend</button><button id="dlgclose">Close</button></div></dialog>
+<dialog id="dlg"><p id="dlgtext" role="status"></p><button class="main" id="savefile" hidden>Save another way</button><img id="dlgimg" alt="Your finished file"><p><a id="dlgopen" target="_blank" rel="noopener">Open the file</a></p><p id="sharetext" role="status">Know someone filling in the same form?</p><div class="row"><button id="share">Share with a friend</button><button id="dlgclose">Close</button></div></dialog>
 
 <script>
 {
@@ -336,7 +336,7 @@ async function save(name,blob){
   fallback(name,blob);
 }
 /* A website can't tell whether the browser really saved a file, so always offer a second way to get it. */
-let lastUrl;
+let lastUrl,lastFile;
 function started(name,blob){
   if(lastUrl)URL.revokeObjectURL(lastUrl);
   lastUrl=URL.createObjectURL(blob);
@@ -344,10 +344,19 @@ function started(name,blob){
   document.body.append(a);a.click();a.remove();say('Download started: '+name);
   $('dlgimg').hidden=!img;if(img)$('dlgimg').src=lastUrl;
   $('dlgopen').hidden=!pdf;if(pdf)$('dlgopen').href=lastUrl;
-  $('dlgtext').textContent=`Download started: ${name}. Look in your phone's Files app or your browser's downloads. `+(img?'Not there? Press and hold the picture below to save it.':pdf?'Not there? Open the file below, then save or share it from there.':'Not there? Close this and use the Download button on each file instead.');
+  /* The phone's own share menu can save to Files or Drive even when a download is blocked. */
+  lastFile=new File([blob],name,{type:blob.type});
+  const menu=!!navigator.canShare?.({files:[lastFile]});$('savefile').hidden=!menu;
+  $('dlgtext').textContent=`Download started: ${name}. Look in your phone's Files app or your browser's downloads. `+(menu?'Not there? Tap the button below, then choose Files, Drive or another app.':img?'Not there? Press and hold the picture below to save it.':pdf?'Not there? Open the file below, then save or share it from there.':'Not there? Close this and use the Download button on each file instead.');
   $('dlg').showModal();
 }
+$('savefile').onclick=async()=>{
+  count('save-another-way');
+  try{await navigator.share({files:[lastFile]})}
+  catch(e){if(e.name!=='AbortError')$('dlgtext').textContent="Your phone's share menu didn't open. "+(lastFile.type==='image/jpeg'?'Press and hold the picture below to save it.':lastFile.type==='application/pdf'?'Open the file below, then save or share it from there.':'Close this and download each file instead.')}
+};
 function fallback(name,blob){
+  $('savefile').hidden=true;
   $('dlgopen').hidden=true;
   const img=blob.type==='image/jpeg';$('dlgimg').hidden=!img;
   if(img)$('dlgimg').src=URL.createObjectURL(blob);
