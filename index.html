@@ -347,7 +347,7 @@ function started(name,blob){
   /* The phone's own share menu can save to Files or Drive even when a download is blocked. */
   lastFile=new File([blob],name,{type:blob.type});
   const menu=!!navigator.canShare?.({files:[lastFile]});$('savefile').hidden=!menu;
-  $('dlgtext').textContent=`Download started: ${name}. Look in your phone's Files app or your browser's downloads. `+(menu?'Not there? Tap the button below, then choose Files, Drive or another app.':img?'Not there? Press and hold the picture below to save it.':pdf?'Not there? Open the file below, then save or share it from there.':'Not there? Close this and use the Download button on each file instead.');
+  $('dlgtext').textContent=`Download started: ${name}. Look in your phone's Files app or your browser's downloads. `+(menu?(/iPhone/.test(navigator.userAgent)?'Not there? Tap the button below, then Save to Files. If your iCloud is full, choose On My iPhone.':'Not there? Tap the button below, then choose Files, Drive or another app.'):img?'Not there? Press and hold the picture below to save it.':pdf?'Not there? Open the file below, then save or share it from there.':'Not there? Close this and use the Download button on each file instead.');
   $('dlg').showModal();
 }
 $('savefile').onclick=async()=>{
