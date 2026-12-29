@@ -1,5 +1,7 @@
 # FormReady
 
+**Try it: https://getformready.github.io/**
+
 A free website that gets exam form files ready to upload: photo, signature and certificates, each in the right format and KB size.
 
 It supports the JEE Main 2027 limits, taken from NTA's information bulletin, and custom limits for any other exam.

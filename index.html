@@ -116,7 +116,7 @@ summary{cursor:pointer;font-weight:600;padding-block:20px;min-height:44px}
 
 <style>
 .finish{background:var(--sage);display:grid;gap:24px 56px;align-items:end}.finish ul{list-style:none;margin:16px 0 0;padding:0}
-.finish button{width:100%;min-height:60px;font-size:19px}.finish #msg{min-height:1.5em;margin-top:12px}
+.finish button{width:100%;min-height:60px;font-size:19px}#share2{margin-top:12px}.finish #msg{overflow-wrap:anywhere;min-height:1.5em;margin-top:12px}
 @media(min-width:760px){.finish{grid-template-columns:1.5fr 1fr}}
 .finish li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
 footer{font-size:15px;color:var(--soft)}footer p{max-width:46em;margin-bottom:10px}
@@ -125,7 +125,7 @@ dialog .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}#sharetext{marg
 </style>
 <section class="band finish">
   <div><h2>Before you submit</h2><ul id="summary"></ul></div>
-  <div><button class="main" id="all" disabled>Download all as ZIP</button><p id="msg" role="status"></p></div>
+  <div><button class="main" id="all" disabled>Download all as ZIP</button><button id="share2">Share with a friend</button><p id="msg" role="status"></p></div>
 </section>
 <footer class="band">
   <p id="source"></p>
@@ -357,16 +357,18 @@ function fallback(name,blob){
 $('dlgclose').onclick=()=>$('dlg').close();
 
 /* Shares only the website link, never the student's files. */
-const SITE='https://udaykhanna-png.github.io/formready/?utm_campaign=friend';
-$('share').onclick=async()=>{
+const SITE='https://getformready.github.io/?utm_campaign=friend';
+async function share(tell){
   count('share-tap');
   if(navigator.share){
     try{await navigator.share({title:'FormReady',text:'This free tool gets your exam form photo, signature and certificates to the right size. Your files stay on your phone.',url:SITE});return}
     catch(e){if(e.name==='AbortError')return}
   }
-  try{await navigator.clipboard.writeText(SITE);$('sharetext').textContent='Link copied. Paste it in a message to your friend.'}
-  catch{$('sharetext').textContent='Copy this link: '+SITE}
-};
+  try{await navigator.clipboard.writeText(SITE);tell('Link copied. Paste it in a message to your friend.')}
+  catch{tell('Copy this link: '+SITE)}
+}
+$('share').onclick=()=>share(t=>$('sharetext').textContent=t);
+$('share2').onclick=()=>share(say);
 $('dlg').addEventListener('close',()=>$('sharetext').textContent='Know someone filling in the same form?');
 
 /* ---------- Cards ---------- */
